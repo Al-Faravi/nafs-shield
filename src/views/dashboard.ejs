@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #111827; }
+        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4B5563; }
+        
+        .glass-panel {
+            background: rgba(31, 41, 55, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(75, 85, 99, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-[#0f1115] text-gray-200 min-h-screen">
+
+    <nav class="sticky top-0 z-50 glass-panel border-b-0 border-b-gray-800">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-2 h-8 bg-green-500 rounded-full shadow-[0_0_15px_#22c55e]"></div>
+                <div>
+                    <h1 class="text-2xl font-black tracking-tight text-white">Nafs<span class="text-green-500">Shield</span></h1>
+                    <p class="text-xs text-gray-400 font-mono">CMD :: <%= user.name %></p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <a href="/sos" class="group relative flex items-center justify-center bg-red-600/10 hover:bg-red-600 text-red-500 hover:text-white border border-red-600/50 px-6 py-2 rounded-lg font-bold transition-all duration-300 overflow-hidden">
+                    <span class="absolute w-full h-full bg-red-600 opacity-0 group-hover:animate-pulse"></span>
+                    <i class="fa-solid fa-shield-halved mr-2"></i> SOS MODE
+                </a>
+                <a href="/auth/logout" class="text-gray-400 hover:text-white transition">
+                    <i class="fa-solid fa-right-from-bracket text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-6 md:p-10 space-y-8">
+        
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+            
+            <div class="md:col-span-5 glass-panel rounded-3xl p-8 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition">
+                    <i class="fa-solid fa-fire text-9xl text-orange-500"></i>
+                </div>
+                <div class="relative z-10">
+                    <h3 class="text-orange-400 font-bold uppercase tracking-widest text-xs mb-2">Current Clean Streak</h3>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-7xl font-black text-white tracking-tighter" id="streak-count"><%= user.currentStreak %></span>
+                        <span class="text-xl text-gray-500 font-medium">days</span>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2 text-sm text-gray-400">
+                        <i class="fa-solid fa-trophy text-yellow-500"></i>
+                        <span>Best Record: <strong class="text-white"><%= user.maxStreak %> days</strong></span>
+                    </div>
+                    
+                    <button onclick="reportRelapse()" class="mt-8 text-xs text-red-500/60 hover:text-red-400 underline decoration-dotted transition">
+                        Report a Relapse (Reset Count)
+                    </button>
+                </div>
+                <div class="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-orange-600 to-yellow-400 w-full opacity-50"></div>
+            </div>
+
+            <div class="md:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-panel rounded-3xl p-6 border-l-4 border-l-blue-500 flex flex-col justify-center">
+                    <div class="mb-3 text-blue-400"><i class="fa-solid fa-quote-left text-2xl"></i></div>
+                    <p class="text-lg font-medium text-gray-300 italic">"Indeed, Allah will not change the condition of a people until they change what is in themselves."</p>
+                    <p class="text-right text-xs text-gray-500 mt-2 font-mono">- Ar-Ra'd: 11</p>
+                </div>
+
+                <div class="glass-panel rounded-3xl p-6 border-l-4 border-l-green-500">
+                    <h3 class="text-green-400 font-bold uppercase tracking-widest text-xs mb-4">Daily Goal</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center bg-gray-800/50 p-2 rounded-lg">
+                            <span class="text-sm font-medium">Consistency</span>
+                            <span class="text-xs text-green-400 bg-green-900/30 px-2 py-1 rounded">Active</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-gray-800/50 p-2 rounded-lg">
+                            <span class="text-sm font-medium">Focus</span>
+                            <span class="text-xs text-blue-400 bg-blue-900/30 px-2 py-1 rounded">Build Mode</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-8 shadow-xl">
+            <div class="flex items-center gap-3 mb-6 border-b border-gray-700 pb-4">
+                <span class="bg-gray-800 p-2 rounded-lg text-green-500"><i class="fa-solid fa-mosque"></i></span>
+                <h2 class="text-xl font-bold text-white">Prayer Log</h2>
+                <span class="ml-auto text-xs text-gray-500 bg-gray-800 px-3 py-1 rounded-full border border-gray-700">
+                    <i class="fa-regular fa-calendar mr-1"></i> Today
+                </span>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <% ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].forEach(p => { %>
+                    <div class="bg-gray-800/50 rounded-xl p-4 border border-gray-700 hover:border-gray-500 transition group relative">
+                        <label class="block text-xs font-bold uppercase text-gray-400 mb-2 group-hover:text-green-400 transition"><%= p %></label>
+                        <select onchange="updatePrayer('<%= p %>', this.value)" 
+                                class="w-full bg-[#0f1115] text-white text-sm font-medium p-2.5 rounded-lg border border-gray-600 focus:border-green-500 focus:ring-1 focus:ring-green-500 outline-none appearance-none cursor-pointer">
+                            <option value="Missed" class="text-red-400">Missed</option>
+                            <option value="Alone" class="text-blue-400">Alone</option>
+                            <option value="Jamaat" class="text-green-400">Jamaat</option>
+                            <option value="Late" class="text-yellow-400">Late</option>
+                        </select>
+                        <div class="absolute right-4 bottom-[18px] pointer-events-none text-gray-500 text-xs">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-8 border-t-4 border-t-purple-500">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-white">Spiritual Consistency Graph</h2>
+                    <p class="text-xs text-gray-400 mt-1">Visualizing your connection over the last 30 days</p>
+                </div>
+                
+                <div class="flex flex-wrap gap-3 text-xs font-medium bg-gray-800/50 px-4 py-2 rounded-full border border-gray-700">
+                    <span class="flex items-center gap-1.5"><div class="w-2.5 h-2.5 bg-green-600 rounded-sm shadow-[0_0_5px_#16a34a]"></div> Jamaat</span>
+                    <span class="flex items-center gap-1.5"><div class="w-2.5 h-2.5 bg-green-400 rounded-sm"></div> Alone</span>
+                    <span class="flex items-center gap-1.5"><div class="w-2.5 h-2.5 bg-yellow-500 rounded-sm"></div> Late</span>
+                    <span class="flex items-center gap-1.5"><div class="w-2.5 h-2.5 bg-red-600 rounded-sm"></div> Missed</span>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto pb-2 custom-scrollbar">
+                <div id="heatmap-grid" class="flex gap-1.5 min-w-max p-1">
+                    </div>
+            </div>
+        </div>
+        
+        <footer class="text-center text-gray-600 text-xs py-8">
+            <p>NafsShield v1.0.0 &copy; 2026 | Built for Self-Accountability</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // 1. Heatmap Logic
+        const colors = {
+            'Jamaat': 'bg-green-600 shadow-[0_0_8px_rgba(22,163,74,0.6)]',
+            'Alone': 'bg-green-400',
+            'Late': 'bg-yellow-500',
+            'Missed': 'bg-red-600 opacity-80',
+            'None': 'bg-gray-800 border border-gray-700' 
+        };
+
+        async function loadHeatmap() {
+            try {
+                const res = await fetch('/api/prayers/heatmap');
+                const data = await res.json();
+                const container = document.getElementById('heatmap-grid');
+                container.innerHTML = ''; // Clear loader
+
+                data.forEach(day => {
+                    const dayColumn = document.createElement('div');
+                    dayColumn.className = 'flex flex-col gap-1.5 group hover:bg-gray-800/30 p-1 rounded transition';
+                    
+                    // Tooltip helper
+                    const dateObj = new Date(day.date);
+                    const dateStr = dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+                    ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'].forEach(waqt => {
+                        const status = day[waqt] || 'None';
+                        const box = document.createElement('div');
+                        
+                        box.className = `w-4 h-4 rounded-[3px] ${colors[status]} cursor-pointer transition-transform hover:scale-125 relative`;
+                        box.title = `${dateStr} • ${waqt.toUpperCase()}: ${status}`;
+                        
+                        dayColumn.appendChild(box);
+                    });
+                    container.appendChild(dayColumn);
+                });
+            } catch (err) {
+                console.error("Heatmap Error:", err);
+            }
+        }
+
+        // 2. Prayer Update Logic
+        async function updatePrayer(name, status) {
+            const today = new Date().toISOString().split('T')[0];
+            try {
+                const response = await fetch('/api/prayers/update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ date: today, prayerName: name, status: status })
+                });
+                const result = await response.json();
+                
+                // Optional: Show a toast notification here
+                // Simple visual feedback:
+                alert(`✅ ${name.toUpperCase()} marked as ${status}`);
+                
+                // Refresh heatmap to show new data
+                loadHeatmap();
+            } catch (err) {
+                alert("Error updating prayer");
+            }
+        }
+
+        // 3. Relapse Logic
+        async function reportRelapse() {
+            if(confirm("⚠ WARNING: This will reset your streak to 0.\n\nAre you sure you want to proceed?")) {
+                const reason = prompt("Analyze the trigger (e.g., Boredom, Stress):");
+                if (reason) {
+                    await fetch('/api/user/streak', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ action: 'relapse', reason: reason })
+                    });
+                    location.reload(); 
+                }
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', loadHeatmap);
+    </script>
+</body>
+</html>

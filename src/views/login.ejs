@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Terminal - NafsShield</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(75, 85, 99, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: pulse 10s infinite alternate;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.2); opacity: 0.8; }
+        }
+    </style>
+</head>
+<body class="bg-[#0f1115] text-gray-200 h-screen flex items-center justify-center relative overflow-hidden">
+
+    <div class="blob bg-green-600 w-96 h-96 rounded-full top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="blob bg-blue-900 w-96 h-96 rounded-full bottom-0 right-0 translate-x-1/2 translate-y-1/2 animation-delay-2000"></div>
+
+    <div class="w-full max-w-md p-6">
+        <div class="glass-card rounded-2xl p-8 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-green-500 to-transparent opacity-50"></div>
+
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-500/10 mb-4 border border-green-500/30 text-green-500">
+                    <i class="fa-solid fa-fingerprint text-3xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-white tracking-tight">Welcome Back</h2>
+                <p class="text-gray-400 text-sm mt-2">Enter your credentials to access the shield.</p>
+            </div>
+            
+            <form action="/auth/login" method="POST" class="space-y-6">
+                <div class="group">
+                    <label class="block text-xs font-bold uppercase text-gray-500 mb-1 ml-1 group-focus-within:text-green-500 transition">Email Identity</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-regular fa-envelope text-gray-500 group-focus-within:text-green-500 transition"></i>
+                        </div>
+                        <input type="email" name="email" required 
+                            class="w-full pl-10 pr-4 py-3 rounded-lg bg-gray-900/50 border border-gray-700 focus:border-green-500 focus:ring-1 focus:ring-green-500 outline-none text-white placeholder-gray-600 transition-all"
+                            placeholder="name@example.com">
+                    </div>
+                </div>
+
+                <div class="group">
+                    <label class="block text-xs font-bold uppercase text-gray-500 mb-1 ml-1 group-focus-within:text-green-500 transition">Passcode</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-lock text-gray-500 group-focus-within:text-green-500 transition"></i>
+                        </div>
+                        <input type="password" name="password" required 
+                            class="w-full pl-10 pr-4 py-3 rounded-lg bg-gray-900/50 border border-gray-700 focus:border-green-500 focus:ring-1 focus:ring-green-500 outline-none text-white placeholder-gray-600 transition-all"
+                            placeholder="••••••••">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-green-600 to-green-500 hover:from-green-500 hover:to-green-400 text-white font-bold py-3.5 rounded-lg shadow-lg shadow-green-900/30 transform hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2">
+                    <span>INITIATE LOGIN</span>
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+            </form>
+
+            <div class="mt-8 text-center border-t border-gray-700/50 pt-6">
+                <p class="text-sm text-gray-500">
+                    No active protocol? 
+                    <a href="/auth/register" class="text-green-400 hover:text-green-300 font-semibold hover:underline decoration-dotted underline-offset-4 transition">
+                        Initialize Registration
+                    </a>
+                </p>
+            </div>
+        </div>
+        
+        <p class="text-center text-gray-600 text-xs mt-6">NafsShield System v1.0 Secure Connection</p>
+    </div>
+</body>
+</html>

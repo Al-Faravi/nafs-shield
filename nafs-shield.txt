@@ -1,0 +1,5 @@
+alfaravi17_db_user
+
+Mwd3MPPF1TcA2ULo
+
+mongodb+srv://alfaravi17_db_user:Mwd3MPPF1TcA2ULo@cluster0.h7qcngp.mongodb.net/?appName=Cluster0

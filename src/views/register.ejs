@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the Shield - Registration</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(75, 85, 99, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .blob {
+            position: absolute;
+            filter: blur(90px);
+            z-index: -1;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body class="bg-[#0f1115] text-gray-200 h-screen flex items-center justify-center relative overflow-hidden">
+
+    <div class="blob bg-purple-900 w-[500px] h-[500px] rounded-full bottom-[-10%] left-[-10%]"></div>
+    <div class="blob bg-green-900 w-[400px] h-[400px] rounded-full top-[-10%] right-[-10%]"></div>
+
+    <div class="w-full max-w-md p-6">
+        <div class="glass-card rounded-2xl p-8 relative">
+            
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-black text-white tracking-tight">Begin Protocol</h2>
+                <p class="text-gray-400 text-sm mt-2">Create your account to start tracking.</p>
+            </div>
+
+            <% if (typeof error != 'undefined') { %>
+                <div class="bg-red-500/10 border border-red-500/50 text-red-400 p-3 rounded-lg mb-6 text-sm text-center flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span><%= error %></span>
+                </div>
+            <% } %>
+
+            <form action="/auth/register" method="POST" class="space-y-5">
+                
+                <div class="group">
+                    <label class="block text-xs font-bold uppercase text-gray-500 mb-1 ml-1 group-focus-within:text-purple-400 transition">Codename / Name</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-regular fa-user text-gray-500 group-focus-within:text-purple-400 transition"></i>
+                        </div>
+                        <input type="text" name="name" required 
+                            class="w-full pl-10 pr-4 py-3 rounded-lg bg-gray-900/50 border border-gray-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none text-white placeholder-gray-600 transition-all"
+                            placeholder="Your Name">
+                    </div>
+                </div>
+
+                <div class="group">
+                    <label class="block text-xs font-bold uppercase text-gray-500 mb-1 ml-1 group-focus-within:text-purple-400 transition">Email Address</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-regular fa-envelope text-gray-500 group-focus-within:text-purple-400 transition"></i>
+                        </div>
+                        <input type="email" name="email" required 
+                            class="w-full pl-10 pr-4 py-3 rounded-lg bg-gray-900/50 border border-gray-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none text-white placeholder-gray-600 transition-all"
+                            placeholder="name@example.com">
+                    </div>
+                </div>
+
+                <div class="group">
+                    <label class="block text-xs font-bold uppercase text-gray-500 mb-1 ml-1 group-focus-within:text-purple-400 transition">Secure Password</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-shield-halved text-gray-500 group-focus-within:text-purple-400 transition"></i>
+                        </div>
+                        <input type="password" name="password" required 
+                            class="w-full pl-10 pr-4 py-3 rounded-lg bg-gray-900/50 border border-gray-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none text-white placeholder-gray-600 transition-all"
+                            placeholder="Create a strong password">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full mt-4 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold py-3.5 rounded-lg shadow-lg shadow-purple-900/30 transform hover:-translate-y-0.5 transition-all duration-200">
+                    START YOUR JOURNEY
+                </button>
+            </form>
+
+            <div class="mt-8 text-center">
+                <p class="text-sm text-gray-500">
+                    Already an agent? 
+                    <a href="/auth/login" class="text-purple-400 hover:text-purple-300 font-semibold hover:underline decoration-dotted underline-offset-4 transition">
+                        Access Account
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
